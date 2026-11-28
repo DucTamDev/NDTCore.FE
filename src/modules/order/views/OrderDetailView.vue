@@ -70,7 +70,7 @@
                             <td>
                                 <div class="font-weight-medium">{{ item.productName }}</div>
                                 <div v-if="item.options.length" class="text-caption text-medium-emphasis">
-                                    {{ item.options.map((o) => o.optionName).join(', ') }}
+                                    {{ item.options.map(optionLabel).join(', ') }}
                                 </div>
                                 <div v-if="item.note" class="text-caption text-medium-emphasis">Note: {{ item.note }}</div>
                             </td>
@@ -126,7 +126,10 @@ import { AppBreadcrumb, AppPageHeader, AppStatusChip, AppEmptyState, AppDialog }
 import { APP_ROUTES } from '@/core/constants/_index'
 import { useOrder } from '@/modules/order/composables/useOrder'
 import { ORDER_STATUS, resolveOrderStatusConfig } from '@/modules/order/constants/order-list.constants'
-import type { OrderViewModel } from '@/modules/order/models/view-models/order.view-model'
+import type {
+    OrderItemOptionViewModel,
+    OrderViewModel,
+} from '@/modules/order/models/view-models/order.view-model'
 
 const route = useRoute()
 const { getOrder, updateOrderStatus, cancelOrder } = useOrder()
@@ -184,6 +187,10 @@ async function onCancelConfirm(): Promise<void> {
     } finally {
         actionLoading.value = false
     }
+}
+
+function optionLabel(option: OrderItemOptionViewModel): string {
+    return option.quantity > 1 ? `${option.optionName} x${option.quantity}` : option.optionName
 }
 
 function formatCurrency(value: number): string {

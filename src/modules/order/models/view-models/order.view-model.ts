@@ -4,6 +4,7 @@ export interface OrderItemOptionViewModel {
     groupName?: string | null
     optionName: string
     price: number
+    quantity: number
 }
 
 export interface OrderItemViewModel {
