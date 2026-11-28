@@ -4,6 +4,7 @@ export interface OrderItemOptionDto {
     GroupName?: string | null
     OptionName: string
     Price: number
+    Quantity?: number
 }
 
 export interface OrderItemDto {

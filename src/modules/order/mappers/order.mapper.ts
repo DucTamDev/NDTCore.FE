@@ -68,6 +68,7 @@ export const orderMapper = {
             groupName: dto.GroupName ?? null,
             optionName: dto.OptionName,
             price: dto.Price,
+            quantity: dto.Quantity ?? 1,
         }
     },
 }
